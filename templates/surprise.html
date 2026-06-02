@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ surprise.couple }} - surpresa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="surprise-page theme-{{ surprise.theme }}">
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Para {{ surprise.couple }}</p>
+          <h1>{{ surprise.headline }}</h1>
+          <p class="letter">{{ surprise.message }}</p>
+        </div>
+
+        <div class="hero-actions">
+          {% if surprise.special_date %}
+            <div class="date-card" data-date="{{ surprise.special_date }}">
+              <span>Desde nosso dia especial</span>
+              <strong id="daysTogether">calculando...</strong>
+            </div>
+          {% endif %}
+
+          {% if surprise.song_file %}
+            <div class="music-player">
+              <span>Nossa musica</span>
+              <audio controls preload="metadata" src="{{ surprise.song_file }}"></audio>
+            </div>
+          {% elif surprise.song_embed %}
+            <div class="music-embed">
+              <span>Nossa musica</span>
+              <iframe
+                src="{{ surprise.song_embed }}"
+                title="Nossa musica"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              ></iframe>
+            </div>
+          {% elif surprise.song_url %}
+            <a class="music-link" href="{{ surprise.song_url }}" target="_blank" rel="noreferrer">
+              Abrir nossa musica
+            </a>
+          {% endif %}
+        </div>
+      </section>
+
+      {% if surprise.photos %}
+        <section class="section">
+          <h2>Nossos momentos</h2>
+          <div class="photo-grid">
+            {% for photo in surprise.photos %}
+              <img src="{{ photo }}" alt="Foto do casal" loading="lazy">
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% if surprise.reasons %}
+        <section class="section">
+          <h2>Pequenos motivos</h2>
+          <div class="reasons">
+            {% for reason in surprise.reasons %}
+              <article>{{ reason }}</article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      <section class="finale">
+        <p>{{ surprise.final_cta }}</p>
+        <button type="button" id="shareButton">Compartilhar link</button>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

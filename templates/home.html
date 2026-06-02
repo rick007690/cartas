@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carta Viva - criar surpresa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="app-shell">
+    <main class="builder">
+      <section class="intro">
+        <p class="eyebrow">Carta Viva</p>
+        <h1>Um presente digital com a cara de voces dois.</h1>
+        <p class="lead">
+          Crie uma pagina com carta, fotos, musica, data especial e um convite
+          final. No fim voce recebe um link para mandar no WhatsApp.
+        </p>
+        <div class="memory-strip" aria-label="Exemplo visual de memorias do casal">
+          <span>primeiro encontro</span>
+          <span>nossa musica</span>
+          <span>pedido surpresa</span>
+        </div>
+      </section>
+
+      <form class="panel" action="{{ url_for('create') }}" method="post" enctype="multipart/form-data">
+        <div class="panel-heading">
+          <p class="eyebrow">Montar surpresa</p>
+          <h2>Preencha os detalhes</h2>
+        </div>
+
+        <label>
+          Nome do casal
+          <input name="couple" placeholder="Ana & Lucas" required>
+        </label>
+
+        <label>
+          Titulo da surpresa
+          <input name="headline" placeholder="Hoje eu preparei algo so nosso">
+        </label>
+
+        <label>
+          Mensagem principal
+          <textarea name="message" rows="5" placeholder="Escreva uma carta curta e sincera..."></textarea>
+        </label>
+
+        <div class="grid-2">
+          <label>
+            Data especial
+            <input type="date" name="special_date">
+          </label>
+
+          <label>
+            Tema
+            <select name="theme">
+              <option value="rose">Rosa noite</option>
+              <option value="aurora">Aurora</option>
+              <option value="midnight">Meia-noite</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Link de musica, opcional
+          <input name="song_url" placeholder="Spotify, YouTube ou outra musica">
+        </label>
+
+        <label class="upload-box">
+          Musica do dispositivo
+          <input type="file" name="song_file" accept=".mp3,.wav,.ogg,.m4a,audio/mpeg,audio/wav,audio/ogg,audio/mp4">
+          <span>Envie um MP3, WAV, OGG ou M4A para tocar na propria pagina</span>
+        </label>
+
+        <label class="upload-box">
+          Fotos do dispositivo
+          <input type="file" name="photo_files" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+          <span>Escolha ate 6 imagens em JPG, PNG ou WEBP</span>
+        </label>
+
+        <label>
+          Fotos por URL, uma por linha, opcional
+          <textarea name="photos" rows="4" placeholder="https://..."></textarea>
+        </label>
+
+        <label>
+          Motivos, um por linha
+          <textarea name="reasons" rows="4" placeholder="Seu sorriso&#10;Seu jeito de cuidar&#10;Nossas conversas"></textarea>
+        </label>
+
+        <label>
+          Convite final
+          <input name="final_cta" placeholder="Topa jantar comigo sexta?">
+        </label>
+
+        <button type="submit">Criar surpresa</button>
+      </form>
+    </main>
+  </body>
+</html>
